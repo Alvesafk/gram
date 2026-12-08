@@ -1,5 +1,7 @@
 use std::{
-    io::{Read, Write, stdin, stdout},
+    env,
+    io::{Write, stdin, stdout},
+    path::Path,
     process::Command,
 };
 
@@ -11,10 +13,23 @@ fn main() {
         let mut input = String::new();
         stdin().read_line(&mut input).unwrap();
 
-        let command = input.trim();
+        let mut parts = input.trim().split_whitespace();
+        let command = parts.next().unwrap();
+        let args = parts;
 
-        let mut child = Command::new(command).spawn().unwrap();
+        match command {
+            "cd" => {
+                let new_dir = args.peekable().peek().map_or("/", |x| *x);
+                let root = Path::new(new_dir);
+                if let Err(e) = env::set_current_dir(&root) {
+                    eprintln!("{}", e);
+                }
+            }
+            command => {
+                let mut child = Command::new(command).args(args).spawn().unwrap();
 
-        child.wait();
+                child.wait();
+            }
+        }
     }
 }
