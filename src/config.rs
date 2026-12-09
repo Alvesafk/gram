@@ -1,4 +1,11 @@
-use crate::config;
+use std::fs::File;
+
+use home::home_dir;
+
+use crate::{
+    config,
+    errors::{self, Config::HomeNotFound},
+};
 
 pub struct Config {
     pub prompt: String,
@@ -10,8 +17,12 @@ impl Config {
     // exist using serde the file will be parsed and the values used for the Config struct,
     // if the file doesnt exist the default function will be called, creating a config with
     // the default values.
-    pub fn build() -> Config {
-        config::Config::default()
+    pub fn build() -> Result<Config, errors::Config> {
+        let home_path = home_dir().ok_or(HomeNotFound)?;
+
+        let mut config_file = File::open(home_path);
+
+        Ok(config::Config::default())
     }
 }
 

@@ -6,6 +6,7 @@ use std::{
 };
 
 pub mod config;
+pub mod errors;
 
 fn main() {
     let conf = config::Config::build();
