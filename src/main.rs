@@ -5,9 +5,13 @@ use std::{
     process::{Child, Command, Stdio},
 };
 
+pub mod config;
+
 fn main() {
+    let conf = config::Config::build("afk at this\n$ ");
+
     loop {
-        print!("> ");
+        print!("{}", conf.prompt);
         match stdout().flush() {
             Ok(_) => (),
             Err(e) => eprintln!("{}", e),
