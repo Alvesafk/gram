@@ -8,7 +8,7 @@ use std::{
 pub mod config;
 
 fn main() {
-    let conf = config::Config::build("afk at this\n$ ");
+    let conf = config::Config::build();
 
     loop {
         print!("{}", conf.prompt);
